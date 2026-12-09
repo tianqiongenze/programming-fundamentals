@@ -1,2 +1,0 @@
-line,raw,dimension,reason
-2,"{'code': '产线-乙', 'temp': 'err', 'press': '0.40'}",类型,数值字段含非数值: temp='err' press='0.40'
