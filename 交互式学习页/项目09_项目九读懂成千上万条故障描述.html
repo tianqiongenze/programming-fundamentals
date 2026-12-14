@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目九 读懂成千上万条故障描述 · 交互式学习资料 2.0</title>
+<style>
+:root{--p:#1B4F72;--p2:#2874A6;--a:#E67E22;--ink:#212121;--muted:#5D6D7E;--bg:#F4F7FA;--bd:#CBD5E1;--ok:#2E7D46}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:980px;margin:0 auto;padding:16px 18px 48px;line-height:1.6}
+.breadcrumb{font-size:.86em;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--p2);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.proj-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:12px 0 18px;padding:10px 12px;background:#fff;border:1px solid var(--bd);border-radius:10px}
+.nav-btn{display:inline-block;padding:6px 12px;border-radius:6px;background:#EBF1F7;color:var(--p);text-decoration:none;font-size:.88em;font-weight:600}
+.nav-btn:hover{background:var(--p);color:#fff}
+.nav-btn.nav-home{background:var(--p);color:#fff}
+.nav-btn.disabled{background:#F1F5F9;color:#94A3B8;pointer-events:none}
+header.hero{background:linear-gradient(135deg,#1B4F72,#2874A6);color:#fff;padding:20px 22px;border-radius:12px;margin-bottom:18px}
+header.hero h1{margin:0 0 8px;font-size:1.45em;line-height:1.35}
+header.hero .meta{margin:0;font-size:.88em;color:#D6EAF8}
+section.panel,.widget-box{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+h2{color:var(--p);font-size:1.12em;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid #EBF1F7}
+code{font-family:"Menlo","Consolas",monospace;font-size:.9em;background:#F4F6F8;color:#B03A2E;padding:1px 5px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{perspective:900px;position:relative;height:215px;cursor:pointer}
+.face{position:absolute;inset:0;backface-visibility:hidden;transition:transform .42s;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between}
+.front{transform:rotateY(0)}
+.back{transform:rotateY(180deg);background:#FFF8EE;border-color:#F5CBA7}
+.card.flip .front{transform:rotateY(180deg)}
+.card.flip .back{transform:rotateY(0)}
+.tag{display:inline-block;align-self:flex-start;background:var(--p);color:#fff;border-radius:5px;padding:2px 8px;font-size:.78em;font-weight:600}
+.tag-warn{background:#C0392B}
+.card-title{font-weight:700;color:var(--p);margin:6px 0 4px;font-size:.98em}
+.card-body{margin:4px 0;font-size:.9em}
+.scene{color:var(--muted);font-size:.83em;margin:4px 0}
+.hint{color:var(--a);font-size:.78em;text-align:right;margin:4px 0 0}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin:8px 0}
+ol.steps label{cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.prog{color:var(--ok);font-weight:700;margin:10px 0 0;font-size:.95em}
+.quiz{border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#FAFBFD}
+.q-title{margin:0 0 8px}
+.ans{background:#EEF4FB;border-left:4px solid var(--p);padding:8px 12px;border-radius:4px;margin:8px 0}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:.88em}
+button:hover{background:var(--p2)}
+.selfgrade{margin-top:8px;font-size:.9em}
+.selfgrade label{margin-right:10px;padding:3px 8px;border-radius:5px;display:inline-block;cursor:pointer}
+.wp-wrap{overflow-x:auto}
+table.wp{width:100%;border-collapse:collapse;min-width:540px}
+table.wp td,table.wp th{border:1px solid var(--bd);padding:8px;vertical-align:top;font-size:.9em}
+.wp-name{white-space:nowrap;font-weight:700;background:#EBF1F7;color:var(--p)}
+.wp-q{color:var(--muted);width:32%}
+textarea{width:100%;min-height:48px;font-family:inherit;border:1px solid #CBD5E1;border-radius:6px;padding:6px;resize:vertical}
+.note{background:#FFF9EC;border:1px solid #E3D5A8;padding:10px 14px;border-radius:8px;font-size:.88em;color:#5D4E26}
+.w-desc{font-size:.92em;color:var(--muted);margin:0 0 10px}
+.w-controls input[type="range"]{width:100%;margin:8px 0}
+.w-btns{display:flex;flex-wrap:wrap;gap:6px}
+.w-btns button{background:#EBF1F7;color:var(--p);font-weight:600;padding:5px 10px}
+.w-btns button:hover{background:var(--p);color:#fff}
+.w-code{background:#F4F6F8;border-left:4px solid var(--p);padding:10px 12px;border-radius:6px;font-family:"Menlo","Consolas",monospace;font-size:.85em;overflow-x:auto;margin:8px 0 0}
+@media (max-width: 640px){
+  body{padding:10px 10px 36px}
+  header.hero h1{font-size:1.2em}
+  .proj-nav{flex-direction:column;align-items:stretch}
+  .nav-btn{text-align:center}
+  .grid{grid-template-columns:1fr}
+  .card{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="breadcrumb">
+  <a href="../../智慧职教课程门户_原型.html">智慧职教课程总门户</a> &gt;
+  <a href="index.html">上册交互式学习资料目录</a> &gt;
+  <span>项目九 读懂成千上万条故障描述</span>
+</div>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目08_项目八让数据活过下一次关机.html">← 上一项目：项目八 让数据活过下一次关机</a>
+  <a class="nav-btn nav-home" href="index.html">返回上册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目10_项目十图像标注与质量日报.html">下一项目：项目十 图像标注与质量日报 →</a>
+</nav>
+<header class="hero">
+  <h1>项目九 读懂成千上万条故障描述</h1>
+  <p class="meta">套书：上册《Python 编程基础（工业数据采集与应用）》｜周次：W09｜工程化仓库：<code>w09_text_report</code>｜载体：重庆雅迪科技有限公司（教学改编场景）</p>
+</header>
+<!-- GC-MEDIA-START -->
+<div class="gc-media-grid">
+  <div class="gc-card">
+    <h3><span>本项目精讲微课（1080P 神经语音+字幕）</span><span class="gc-badge">离线即播</span></h3>
+    <video class="gc-video" controls preload="metadata" src="../04-微课视频/W09_知识卡片_故障文本挖掘.mp4">您的浏览器不支持 HTML5 视频播放。</video>
+    <p class="gc-fig-cap"><span>微课文件：<code>W09_知识卡片_故障文本挖掘.mp4</code></span><span>1080P · 广播级配音</span></p>
+  </div>
+  <div class="gc-card">
+    <h3><span>项目 09 核心原理与架构图（300 DPI 超清）</span><span class="gc-badge">点击全屏放大</span></h3>
+    <div class="gc-fig-wrap" onclick="gcZoom('../02-生成源与素材/figures/fig_u_09_1_regex_pipe.png')">
+      <img src="../02-生成源与素材/figures/fig_u_09_1_regex_pipe.png" alt="项目 09 核心原理与架构图（300 DPI 超清）" loading="lazy">
+    </div>
+    <p class="gc-fig-cap"><span>高清原图：<code>fig_u_09_1_regex_pipe.png</code></span><span>3450px · 300 DPI</span></p>
+  </div>
+</div>
+<!-- GC-MEDIA-END -->
+
+
+<section class="panel">
+  <h2>① 知识卡翻面自检（共 6 张 · 点击翻转）</h2>
+  <div class="grid">
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B01</div>
+    <p class="card-title">pip与离线whl</p>
+    <p class="card-body">pip=应用商店；whl=下载好的安装包——断网也能装</p>
+    <p class="scene">场景：机房无外网时用whl装jieba/wordcloud</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：没激活环境就装——装到base等于白装，先conda activate</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B02</div>
+    <p class="card-title">jieba分词</p>
+    <p class="card-body">jieba=中文切词刀：英文按空格切，中文得靠它切词</p>
+    <p class="scene">场景：'泵体振动异常'→['泵体','振动','异常']——文本分析第一步</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：cut_all=True切太碎——教学与统计默认精确模式</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B03</div>
+    <p class="card-title">停用词过滤</p>
+    <p class="card-body">停用词=搭头话：'的/了/在'没信息量，先请出场</p>
+    <p class="scene">场景：虚词霸榜时词频统计没意义——先过滤再计数</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：词频不看停用词→Top10全是'的了我们'——白统计</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B04</div>
+    <p class="card-title">Counter词频</p>
+    <p class="card-body">Counter=计票员：过一遍全记下，most_common(n)念前n名</p>
+    <p class="scene">场景：故障报告高频词排行——维修重点的风向标</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：手写dict计数30行——Counter一行搞定，字典子类白送</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B05</div>
+    <p class="card-title">TF-IDF关键词</p>
+    <p class="card-body">TF-IDF=本篇常讲+别人少讲=这篇的关键词——稀有度加权</p>
+    <p class="scene">场景：'气蚀'比'设备'更能代表这篇报告——专属词升权</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：TF-IDF值不是词频——是权重分，值越大越具代表性</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B06</div>
+    <p class="card-title">wordcloud中文字体</p>
+    <p class="card-body">wordcloud不认中文字体=画一页方框——font_path指定字体</p>
+    <p class="scene">场景：词云是故障报告的可视化封面——领导先看图后看数</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：路径错不报错只方框——先单独generate再to_file排查</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div></div>
+</section>
+<section class="panel">
+  <h2>② 任务实施核对清单（勾选自动保存进度）</h2>
+  <ol class="steps" id="steps"><li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 1（准备停用词表）</strong>：定义停用词集合 <code>STOPWORDS</code>（如“设备”“出现”“导致”“进行”等无区分度高频词）。</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 2（清洗与分词）</strong>：用 <code>re.sub</code> 去除标点与编号噪声，调用 <code>jieba.lcut()</code> 分词并过滤单字及停用词。</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 3（词频 Top-N 统计）</strong>：使用 <code>collections.Counter</code> 统计前 5 个高频故障关键词及其占比。</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 4（运行核验）</strong>：执行 <code>python text_report.py</code>，核对 Top-5 故障词频榜单是否准确反映高频故障点。</span></label></li></ol>
+  <p class="prog" id="prog">实施进度：0 / 4</p>
+</section>
+<section class="panel">
+  <h2>③ 项目自测（先独立作答，再展开要点并自评）</h2>
+  
+<div class="quiz">
+  <p class="q-title"><strong>Q1.</strong> <code>"温度传感器故障".split("器")</code> 的结果是什么？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none"><code>["温度传感", "故障"]</code>——按分隔符切分并丢掉分隔符本身。</p>
+  <div class="selfgrade" data-q="g0">自评：
+    <label><input type="radio" name="g0" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g0" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g0" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q2.</strong> 把词列表 <code>["温度","压力","温度"]</code> 变成统计字典 <code>{"温度":2,"压力":1}</code>，写出核心代码。</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none"><code>d = {}</code> 循环中 <code>d[w] = d.get(w, 0) + 1</code>——get 兜底是计数场景的固定搭配。</p>
+  <div class="selfgrade" data-q="g1">自评：
+    <label><input type="radio" name="g1" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g1" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g1" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q3.</strong> 中文分词为什么需要 jieba 库，而英文按空格切就行？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">中文词与词之间没有空格，"温度传感器"要切成"温度/传感器"依赖词典与统计模型；英文天然以空格分词。</p>
+  <div class="selfgrade" data-q="g2">自评：
+    <label><input type="radio" name="g2" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g2" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g2" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+</section>
+<section class="panel">
+  <h2>④ 拓展提升（A 层进阶选做）</h2>
+  <p>把词云按"设备类型"分组生成两张图，对比维修记录集中在哪些设备上——这就是一份最朴素的设备可靠性分析报告。</p>
+</section>
+<section class="panel">
+  <h2>⑤ 六步法工作页（填写内容自动保存至本机）</h2>
+  <div class="wp-wrap"><table class="wp"><tbody><tr><td class="wp-name">① 信息单</td><td class="wp-q">本项目要解决什么工业现场问题？用到哪些核心知识？</td><td><textarea data-wp="p09-0" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p09-0',this)"></textarea></td></tr><tr><td class="wp-name">② 计划单</td><td class="wp-q">打算分几步实现？输入数据与验收指标是什么？</td><td><textarea data-wp="p09-1" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p09-1',this)"></textarea></td></tr><tr><td class="wp-name">③ 决策单</td><td class="wp-q">方案边界条件是否覆盖？风险如何兜底？</td><td><textarea data-wp="p09-2" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p09-2',this)"></textarea></td></tr><tr><td class="wp-name">④ 实施单</td><td class="wp-q">关键实现结果与实测证据（运行输出 / pytest 结果）？</td><td><textarea data-wp="p09-3" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p09-3',this)"></textarea></td></tr><tr><td class="wp-name">⑤ 检查单</td><td class="wp-q">对照避坑锦囊逐项自检结果？</td><td><textarea data-wp="p09-4" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p09-4',this)"></textarea></td></tr><tr><td class="wp-name">⑥ 评价单</td><td class="wp-q">自评档位（D/C/B/A）与理由；互评/教师建议。</td><td><textarea data-wp="p09-5" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p09-5',this)"></textarea></td></tr></tbody></table></div>
+</section>
+<p class="note">使用说明：本页为 v3 交互式学习资料 2.0，所有进度、自评与工作页记录均按 <code>上/下册独立命名空间</code> 保存在本机浏览器，零外部 CDN 依赖，可离线使用。对应工程化项目仓库：<code>w09_text_report</code>。</p>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目08_项目八让数据活过下一次关机.html">← 上一项目：项目八 让数据活过下一次关机</a>
+  <a class="nav-btn nav-home" href="index.html">返回上册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目10_项目十图像标注与质量日报.html">下一项目：项目十 图像标注与质量日报 →</a>
+</nav>
+<script>
+const __V__ = "shang";
+const __P__ = "p09";
+function prog(){
+  var b=document.querySelectorAll('#steps input[type="checkbox"]');
+  var n=0;
+  b.forEach(function(x){if(x.checked)n++;});
+  document.getElementById('prog').textContent='实施进度：'+n+' / '+b.length+(b.length>0&&n===b.length?'（已完成 ✓）':'');
+  localStorage.setItem(__V__+'-'+__P__+'-steps',JSON.stringify(Array.from(b).map(function(x){return x.checked;})));
+}
+function grade(el,g){
+  el.closest('.selfgrade').querySelectorAll('label').forEach(function(l){l.style.background='';});
+  el.parentElement.style.background='#D5E8D4';
+  localStorage.setItem(__V__+'-'+__P__+'-'+el.name,g);
+}
+function saveWP(k,ta){
+  localStorage.setItem(__V__+'-wp-'+k,ta.value);
+}
+(function restoreAll(){
+  var s=localStorage.getItem(__V__+'-'+__P__+'-steps');
+  if(s){
+    try{
+      var a=JSON.parse(s);
+      var b=document.querySelectorAll('#steps input[type="checkbox"]');
+      a.forEach(function(v,i){if(b[i])b[i].checked=!!v;});
+    }catch(e){}
+  }
+  prog();
+  document.querySelectorAll('.selfgrade input[type="radio"]').forEach(function(el){
+    var saved=localStorage.getItem(__V__+'-'+__P__+'-'+el.name);
+    if(saved && saved===el.value){
+      el.checked=true;
+      el.parentElement.style.background='#D5E8D4';
+    }
+  });
+  document.querySelectorAll('textarea[data-wp]').forEach(function(ta){
+    var k=ta.getAttribute('data-wp');
+    var v=localStorage.getItem(__V__+'-wp-'+k);
+    if(v!==null)ta.value=v;
+  });
+})();
+</script>
+
+<style id="gold-course-media-css">
+.gc-media-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin:0 0 18px}
+.gc-card{background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.gc-card h3{margin:0 0 10px;font-size:1.0em;color:#1B4F72;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #EBF1F7;padding-bottom:6px}
+.gc-badge{font-size:.76em;background:#E0F2FE;color:#0369A1;padding:2px 8px;border-radius:999px;font-weight:700}
+.gc-video{width:100%;border-radius:8px;background:#0B1324;aspect-ratio:16/9;display:block;border:1px solid #1E293B}
+.gc-fig-wrap{position:relative;cursor:zoom-in;border-radius:8px;overflow:hidden;border:1px solid #DCE4EE;background:#F8FAFC}
+.gc-fig-wrap img{width:100%;height:auto;display:block;transition:transform .25s}
+.gc-fig-wrap:hover img{transform:scale(1.015)}
+.gc-fig-cap{font-size:.82em;color:#475569;margin:6px 0 0;display:flex;justify-content:space-between;align-items:center}
+.gc-lb{display:none;position:fixed;inset:0;background:rgba(9,15,28,.9);z-index:9999;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.gc-lb.open{display:flex}
+.gc-lb img{max-width:96vw;max-height:92vh;border-radius:10px;box-shadow:0 16px 48px rgba(0,0,0,.5);background:#fff}
+@media (max-width:760px){.gc-media-grid{grid-template-columns:1fr}}
+</style>
+<div id="gc-lb" class="gc-lb" onclick="this.classList.remove('open')"><img id="gc-lb-img" src="" alt="超清原图预览"></div>
+<script id="gc-lb-js">
+function gcZoom(src){var lb=document.getElementById('gc-lb'),im=document.getElementById('gc-lb-img');if(lb&&im){im.src=src;lb.classList.add('open');}}
+</script>
+
+</body>
+</html>

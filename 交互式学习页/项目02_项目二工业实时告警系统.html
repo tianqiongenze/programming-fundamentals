@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目二 工业实时告警系统 · 交互式学习资料 2.0</title>
+<style>
+:root{--p:#1B4F72;--p2:#2874A6;--a:#E67E22;--ink:#212121;--muted:#5D6D7E;--bg:#F4F7FA;--bd:#CBD5E1;--ok:#2E7D46}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:980px;margin:0 auto;padding:16px 18px 48px;line-height:1.6}
+.breadcrumb{font-size:.86em;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--p2);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.proj-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:12px 0 18px;padding:10px 12px;background:#fff;border:1px solid var(--bd);border-radius:10px}
+.nav-btn{display:inline-block;padding:6px 12px;border-radius:6px;background:#EBF1F7;color:var(--p);text-decoration:none;font-size:.88em;font-weight:600}
+.nav-btn:hover{background:var(--p);color:#fff}
+.nav-btn.nav-home{background:var(--p);color:#fff}
+.nav-btn.disabled{background:#F1F5F9;color:#94A3B8;pointer-events:none}
+header.hero{background:linear-gradient(135deg,#1B4F72,#2874A6);color:#fff;padding:20px 22px;border-radius:12px;margin-bottom:18px}
+header.hero h1{margin:0 0 8px;font-size:1.45em;line-height:1.35}
+header.hero .meta{margin:0;font-size:.88em;color:#D6EAF8}
+section.panel,.widget-box{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+h2{color:var(--p);font-size:1.12em;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid #EBF1F7}
+code{font-family:"Menlo","Consolas",monospace;font-size:.9em;background:#F4F6F8;color:#B03A2E;padding:1px 5px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{perspective:900px;position:relative;height:215px;cursor:pointer}
+.face{position:absolute;inset:0;backface-visibility:hidden;transition:transform .42s;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between}
+.front{transform:rotateY(0)}
+.back{transform:rotateY(180deg);background:#FFF8EE;border-color:#F5CBA7}
+.card.flip .front{transform:rotateY(180deg)}
+.card.flip .back{transform:rotateY(0)}
+.tag{display:inline-block;align-self:flex-start;background:var(--p);color:#fff;border-radius:5px;padding:2px 8px;font-size:.78em;font-weight:600}
+.tag-warn{background:#C0392B}
+.card-title{font-weight:700;color:var(--p);margin:6px 0 4px;font-size:.98em}
+.card-body{margin:4px 0;font-size:.9em}
+.scene{color:var(--muted);font-size:.83em;margin:4px 0}
+.hint{color:var(--a);font-size:.78em;text-align:right;margin:4px 0 0}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin:8px 0}
+ol.steps label{cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.prog{color:var(--ok);font-weight:700;margin:10px 0 0;font-size:.95em}
+.quiz{border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#FAFBFD}
+.q-title{margin:0 0 8px}
+.ans{background:#EEF4FB;border-left:4px solid var(--p);padding:8px 12px;border-radius:4px;margin:8px 0}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:.88em}
+button:hover{background:var(--p2)}
+.selfgrade{margin-top:8px;font-size:.9em}
+.selfgrade label{margin-right:10px;padding:3px 8px;border-radius:5px;display:inline-block;cursor:pointer}
+.wp-wrap{overflow-x:auto}
+table.wp{width:100%;border-collapse:collapse;min-width:540px}
+table.wp td,table.wp th{border:1px solid var(--bd);padding:8px;vertical-align:top;font-size:.9em}
+.wp-name{white-space:nowrap;font-weight:700;background:#EBF1F7;color:var(--p)}
+.wp-q{color:var(--muted);width:32%}
+textarea{width:100%;min-height:48px;font-family:inherit;border:1px solid #CBD5E1;border-radius:6px;padding:6px;resize:vertical}
+.note{background:#FFF9EC;border:1px solid #E3D5A8;padding:10px 14px;border-radius:8px;font-size:.88em;color:#5D4E26}
+.w-desc{font-size:.92em;color:var(--muted);margin:0 0 10px}
+.w-controls input[type="range"]{width:100%;margin:8px 0}
+.w-btns{display:flex;flex-wrap:wrap;gap:6px}
+.w-btns button{background:#EBF1F7;color:var(--p);font-weight:600;padding:5px 10px}
+.w-btns button:hover{background:var(--p);color:#fff}
+.w-code{background:#F4F6F8;border-left:4px solid var(--p);padding:10px 12px;border-radius:6px;font-family:"Menlo","Consolas",monospace;font-size:.85em;overflow-x:auto;margin:8px 0 0}
+@media (max-width: 640px){
+  body{padding:10px 10px 36px}
+  header.hero h1{font-size:1.2em}
+  .proj-nav{flex-direction:column;align-items:stretch}
+  .nav-btn{text-align:center}
+  .grid{grid-template-columns:1fr}
+  .card{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="breadcrumb">
+  <a href="../../智慧职教课程门户_原型.html">智慧职教课程总门户</a> &gt;
+  <a href="index.html">上册交互式学习资料目录</a> &gt;
+  <span>项目二 工业实时告警系统</span>
+</div>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目01_项目一设备参数初始化系统.html">← 上一项目：项目一 设备参数初始化系统</a>
+  <a class="nav-btn nav-home" href="index.html">返回上册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目03_项目三自动巡检与函数封装.html">下一项目：项目三 自动巡检与函数封装 →</a>
+</nav>
+<header class="hero">
+  <h1>项目二 工业实时告警系统</h1>
+  <p class="meta">套书：上册《Python 编程基础（工业数据采集与应用）》｜周次：W02｜工程化仓库：<code>w02_alarm_engine</code>｜载体：重庆雅迪科技有限公司（教学改编场景）</p>
+</header>
+<!-- GC-MEDIA-START -->
+<div class="gc-media-grid">
+  <div class="gc-card">
+    <h3><span>本项目精讲微课（1080P 神经语音+字幕）</span><span class="gc-badge">离线即播</span></h3>
+    <video class="gc-video" controls preload="metadata" src="../04-微课视频/W02_知识卡片_工业实时告警系统.mp4">您的浏览器不支持 HTML5 视频播放。</video>
+    <p class="gc-fig-cap"><span>微课文件：<code>W02_知识卡片_工业实时告警系统.mp4</code></span><span>1080P · 广播级配音</span></p>
+  </div>
+  <div class="gc-card">
+    <h3><span>项目 02 核心原理与架构图（300 DPI 超清）</span><span class="gc-badge">点击全屏放大</span></h3>
+    <div class="gc-fig-wrap" onclick="gcZoom('../02-生成源与素材/figures/fig_u_02_1_alarm_tree.png')">
+      <img src="../02-生成源与素材/figures/fig_u_02_1_alarm_tree.png" alt="项目 02 核心原理与架构图（300 DPI 超清）" loading="lazy">
+    </div>
+    <p class="gc-fig-cap"><span>高清原图：<code>fig_u_02_1_alarm_tree.png</code></span><span>3450px · 300 DPI</span></p>
+  </div>
+</div>
+<!-- GC-MEDIA-END -->
+
+
+<section class="widget-box">
+  <h2>⚡ 工业交互实验室：焊机冷却水三级告警边界值仿真器</h2>
+  <p class="w-desc">拖动温度滑块或点击边界验收按钮（<code>79.9</code> / <code>80.0</code> / <code>94.9</code> / <code>95.0</code> ℃），观察 <code>if / elif / else</code> 分支判定顺序（先判 <code>&gt;= 95.0</code>，再判 <code>&gt;= 80.0</code>）与实时告警状态：</p>
+  <div class="w-controls">
+    <label>当前冷却水温度：<strong id="u02-val">79.9</strong> ℃</label>
+    <input id="u02-slider" type="range" min="50" max="110" step="0.1" value="79.9" oninput="u02Update(this.value)">
+    <div class="w-btns">
+      <button type="button" onclick="u02Set(79.9)">79.9℃ (正常上限)</button>
+      <button type="button" onclick="u02Set(80.0)">80.0℃ (预警临界)</button>
+      <button type="button" onclick="u02Set(94.9)">94.9℃ (预警上限)</button>
+      <button type="button" onclick="u02Set(95.0)">95.0℃ (停机临界)</button>
+    </div>
+  </div>
+  <svg id="u02-svg" viewBox="0 0 640 120" width="100%" style="max-width:640px;display:block;margin:10px auto">
+    <rect x="20" y="34" width="600" height="28" rx="14" fill="#EBF1F7" stroke="#CBD5E1"/>
+    <rect x="20" y="34" width="300" height="28" rx="14" fill="#2E7D46" opacity="0.22"/>
+    <rect x="320" y="34" width="150" height="28" fill="#E67E22" opacity="0.25"/>
+    <rect x="470" y="34" width="150" height="28" rx="14" fill="#C0392B" opacity="0.25"/>
+    <rect id="u02-bar" x="20" y="38" width="299" height="20" rx="10" fill="#2E7D46"/>
+    <line x1="320" y1="24" x2="320" y2="72" stroke="#E67E22" stroke-width="2" stroke-dasharray="4,2"/>
+    <text x="320" y="18" text-anchor="middle" font-size="11" fill="#B9770E">80.0℃ 预警线</text>
+    <line x1="470" y1="24" x2="470" y2="72" stroke="#C0392B" stroke-width="2" stroke-dasharray="4,2"/>
+    <text x="470" y="18" text-anchor="middle" font-size="11" fill="#922B21">95.0℃ 停机线</text>
+    <text id="u02-badge" x="320" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7D46">【正常 NORMAL】设备稳定运行</text>
+  </svg>
+  <pre class="w-code"><span id="u02-b1">if temp &gt;= 95.0:   return "EMERGENCY_STOP"  # ≥95.0℃ 紧急停机</span>
+<span id="u02-b2">elif temp &gt;= 80.0: return "HIGH_TEMP_WARN"  # 80.0~94.9℃ 高温预警</span>
+<span id="u02-b3">else:              return "NORMAL"          # &lt;80.0℃ 正常</span></pre>
+</section>
+<script>
+function u02Set(v){document.getElementById('u02-slider').value=v;u02Update(v);}
+function u02Update(val){
+  var t=parseFloat(val);
+  document.getElementById('u02-val').textContent=t.toFixed(1);
+  var w=Math.max(8,Math.min(600,(t-50)/60*600));
+  var bar=document.getElementById('u02-bar'),badge=document.getElementById('u02-badge');
+  var b1=document.getElementById('u02-b1'),b2=document.getElementById('u02-b2'),b3=document.getElementById('u02-b3');
+  [b1,b2,b3].forEach(function(el){el.style.background='';el.style.fontWeight='';});
+  bar.setAttribute('width',w.toFixed(1));
+  if(t>=95.0){
+    bar.setAttribute('fill','#C0392B');badge.setAttribute('fill','#C0392B');
+    badge.textContent='【紧急停机 EMERGENCY_STOP】温度 '+t.toFixed(1)+'℃ ≥ 95.0℃，触发联锁停机！';
+    b1.style.background='#FADBD8';b1.style.fontWeight='700';
+  }else if(t>=80.0){
+    bar.setAttribute('fill','#E67E22');badge.setAttribute('fill','#B9770E');
+    badge.textContent='【高温预警 HIGH_TEMP_WARN】温度 '+t.toFixed(1)+'℃ ∈ [80.0, 95.0)，声光提醒班长';
+    b2.style.background='#FDEBD0';b2.style.fontWeight='700';
+  }else{
+    bar.setAttribute('fill','#2E7D46');badge.setAttribute('fill','#2E7D46');
+    badge.textContent='【正常 NORMAL】温度 '+t.toFixed(1)+'℃ < 80.0℃，设备运行正常';
+    b3.style.background='#D4EFDF';b3.style.fontWeight='700';
+  }
+}
+u02Update(79.9);
+</script>
+
+<section class="panel">
+  <h2>① 知识卡翻面自检（共 6 张 · 点击翻转）</h2>
+  <div class="grid">
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B01</div>
+    <p class="card-title">if/elif/else分支</p>
+    <p class="card-body">程序岔路口：if问一句'满不满足'，满足走这条路</p>
+    <p class="scene">场景：温度超限告警/振动分级——车间判断全走岔路口</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：缩进漏 4 空格→<code>IndentationError</code>——缩进即语法不是美观</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B02</div>
+    <p class="card-title">比较与赋值</p>
+    <p class="card-body">=是'装进去'，==是'比一比'——一横之差意思全变</p>
+    <p class="scene">场景：告警判断写错=误操作——if temp=80直接语法错误</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：=写进if→SyntaxError；比较浮点用差值&lt;1e-6不用==</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B03</div>
+    <p class="card-title">逻辑运算and/or/not</p>
+    <p class="card-body">and同真才真/or一真即真/not翻面——复杂条件加括号</p>
+    <p class="scene">场景：温度高且振动大才停机——多条件联锁判断</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：优先级记不清就全加括号——and比or优先，加括号最稳</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B04</div>
+    <p class="card-title">嵌套判断</p>
+    <p class="card-body">if里套if=先粗筛再细筛——像分拣机先挑大类再细分</p>
+    <p class="scene">场景：先筛高危告警再定位具体焊机工位——排查有先后</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：嵌套超 2 层读不动——再深就抽函数（项目三讲授）</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B05</div>
+    <p class="card-title">边界值三测法</p>
+    <p class="card-body">边界三测：限值前/限值上/限值后各测一遍</p>
+    <p class="scene">场景：阈值80到底&gt;=还是&gt;——79.9/80/80.1三发子弹裁决</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：只测中间值——工业验收规定边界必测，<code>&gt;=</code> 和 <code>&gt;</code> 差一台停机</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B06</div>
+    <p class="card-title">告警三级分级</p>
+    <p class="card-body">正常（<code>&lt; 80.0 ℃</code>）/ 预警（<code>80.0–95.0 ℃</code>）/ 紧急停机（<code>&gt;= 95.0 ℃</code>）——轻重分级</p>
+    <p class="scene">场景：焊机冷却水与主轴温控不能一刀切——分级响应才能不漏报也不误停</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：<code>elif</code> 必须从最严条件开始写——先写 <code>&gt;= 80.0</code> 会把 <code>&gt;= 95.0</code> 也截走，顺序即逻辑</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div></div>
+</section>
+<section class="panel">
+  <h2>② 任务实施核对清单（勾选自动保存进度）</h2>
+  <ol class="steps" id="steps"><li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 1（常量外置声明）</strong>：新建 <code>alarm_engine.py</code>，在文件顶部集中定义阈值常量 <code>WARN_TEMP = 80.0</code>、<code>DANGER_TEMP = 95.0</code>、<code>PRESS_LIMIT = 0.8</code>，杜绝魔法数字散落代码。</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 2（编写分级判定逻辑）</strong>：实现 <code>evaluate_alarm(temp_c, press_mpa)</code>，优先判定紧急停机条件（<code>temp_c &gt;= 95.0 or press_mpa &gt;= 0.8</code>），再判定预警条件（<code>temp_c &gt;= 80.0</code>），最后兜底正常。</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 3（边界五组测试）</strong>：构造 <code>(79.9, 0.50)</code>、<code>(80.0, 0.50)</code>、<code>(94.9, 0.50)</code>、<code>(95.0, 0.50)</code>、<code>(72.0, 0.85)</code> 五组边界用例并逐条打印验收结果。</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 4（核验输出）</strong>：运行 <code>python alarm_engine.py</code>，确认 <code>80.0 ℃</code> 触发预警、<code>95.0 ℃</code> 与 <code>0.85 MPa</code> 均触发紧急停机。</span></label></li></ol>
+  <p class="prog" id="prog">实施进度：0 / 4</p>
+</section>
+<section class="panel">
+  <h2>③ 项目自测（先独立作答，再展开要点并自评）</h2>
+  
+<div class="quiz">
+  <p class="q-title"><strong>Q1.</strong> 当 <code>temp = 80</code> 时，<code>temp &gt;= 80</code> 与 <code>temp &gt; 80</code> 的结果分别是什么？多级告警应选哪一个？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">True 与 False；预警线用 <code>&gt;=</code>（80 ℃ 整正好到达预警线就应告警），边界值的取舍要对照工艺文件确认。</p>
+  <div class="selfgrade" data-q="g0">自评：
+    <label><input type="radio" name="g0" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g0" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g0" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q2.</strong> 多级告警为什么用 <code>if/elif/else</code> 而不是写三个独立的 <code>if</code>？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none"><code>elif</code> 保证命中一级后不再继续判断，避免一台设备同时触发"停机+预警+正常"三条矛盾告警；独立 <code>if</code> 会全部执行。</p>
+  <div class="selfgrade" data-q="g1">自评：
+    <label><input type="radio" name="g1" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g1" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g1" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q3.</strong> 写出"温度超 95 或压力超 0.8 就停机"的条件表达式。</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none"><code>if temp &gt; 95 or pressure &gt; 0.8:</code>——或关系用 <code>or</code>，两个条件任一满足即触发。</p>
+  <div class="selfgrade" data-q="g2">自评：
+    <label><input type="radio" name="g2" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g2" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g2" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+</section>
+<section class="panel">
+  <h2>④ 拓展提升（A 层进阶选做）</h2>
+  <p>为告警系统增加"告警分级通知"：一级只记日志、二级发消息、三级停机并通知值班工程师。思考三种告警的处理时限应该分别是多少，依据是什么？</p>
+</section>
+<section class="panel">
+  <h2>⑤ 六步法工作页（填写内容自动保存至本机）</h2>
+  <div class="wp-wrap"><table class="wp"><tbody><tr><td class="wp-name">① 信息单</td><td class="wp-q">本项目要解决什么工业现场问题？用到哪些核心知识？</td><td><textarea data-wp="p02-0" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-0',this)"></textarea></td></tr><tr><td class="wp-name">② 计划单</td><td class="wp-q">打算分几步实现？输入数据与验收指标是什么？</td><td><textarea data-wp="p02-1" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-1',this)"></textarea></td></tr><tr><td class="wp-name">③ 决策单</td><td class="wp-q">方案边界条件是否覆盖？风险如何兜底？</td><td><textarea data-wp="p02-2" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-2',this)"></textarea></td></tr><tr><td class="wp-name">④ 实施单</td><td class="wp-q">关键实现结果与实测证据（运行输出 / pytest 结果）？</td><td><textarea data-wp="p02-3" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-3',this)"></textarea></td></tr><tr><td class="wp-name">⑤ 检查单</td><td class="wp-q">对照避坑锦囊逐项自检结果？</td><td><textarea data-wp="p02-4" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-4',this)"></textarea></td></tr><tr><td class="wp-name">⑥ 评价单</td><td class="wp-q">自评档位（D/C/B/A）与理由；互评/教师建议。</td><td><textarea data-wp="p02-5" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-5',this)"></textarea></td></tr></tbody></table></div>
+</section>
+<p class="note">使用说明：本页为 v3 交互式学习资料 2.0，所有进度、自评与工作页记录均按 <code>上/下册独立命名空间</code> 保存在本机浏览器，零外部 CDN 依赖，可离线使用。对应工程化项目仓库：<code>w02_alarm_engine</code>。</p>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目01_项目一设备参数初始化系统.html">← 上一项目：项目一 设备参数初始化系统</a>
+  <a class="nav-btn nav-home" href="index.html">返回上册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目03_项目三自动巡检与函数封装.html">下一项目：项目三 自动巡检与函数封装 →</a>
+</nav>
+<script>
+const __V__ = "shang";
+const __P__ = "p02";
+function prog(){
+  var b=document.querySelectorAll('#steps input[type="checkbox"]');
+  var n=0;
+  b.forEach(function(x){if(x.checked)n++;});
+  document.getElementById('prog').textContent='实施进度：'+n+' / '+b.length+(b.length>0&&n===b.length?'（已完成 ✓）':'');
+  localStorage.setItem(__V__+'-'+__P__+'-steps',JSON.stringify(Array.from(b).map(function(x){return x.checked;})));
+}
+function grade(el,g){
+  el.closest('.selfgrade').querySelectorAll('label').forEach(function(l){l.style.background='';});
+  el.parentElement.style.background='#D5E8D4';
+  localStorage.setItem(__V__+'-'+__P__+'-'+el.name,g);
+}
+function saveWP(k,ta){
+  localStorage.setItem(__V__+'-wp-'+k,ta.value);
+}
+(function restoreAll(){
+  var s=localStorage.getItem(__V__+'-'+__P__+'-steps');
+  if(s){
+    try{
+      var a=JSON.parse(s);
+      var b=document.querySelectorAll('#steps input[type="checkbox"]');
+      a.forEach(function(v,i){if(b[i])b[i].checked=!!v;});
+    }catch(e){}
+  }
+  prog();
+  document.querySelectorAll('.selfgrade input[type="radio"]').forEach(function(el){
+    var saved=localStorage.getItem(__V__+'-'+__P__+'-'+el.name);
+    if(saved && saved===el.value){
+      el.checked=true;
+      el.parentElement.style.background='#D5E8D4';
+    }
+  });
+  document.querySelectorAll('textarea[data-wp]').forEach(function(ta){
+    var k=ta.getAttribute('data-wp');
+    var v=localStorage.getItem(__V__+'-wp-'+k);
+    if(v!==null)ta.value=v;
+  });
+})();
+</script>
+
+<style id="gold-course-media-css">
+.gc-media-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin:0 0 18px}
+.gc-card{background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.gc-card h3{margin:0 0 10px;font-size:1.0em;color:#1B4F72;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #EBF1F7;padding-bottom:6px}
+.gc-badge{font-size:.76em;background:#E0F2FE;color:#0369A1;padding:2px 8px;border-radius:999px;font-weight:700}
+.gc-video{width:100%;border-radius:8px;background:#0B1324;aspect-ratio:16/9;display:block;border:1px solid #1E293B}
+.gc-fig-wrap{position:relative;cursor:zoom-in;border-radius:8px;overflow:hidden;border:1px solid #DCE4EE;background:#F8FAFC}
+.gc-fig-wrap img{width:100%;height:auto;display:block;transition:transform .25s}
+.gc-fig-wrap:hover img{transform:scale(1.015)}
+.gc-fig-cap{font-size:.82em;color:#475569;margin:6px 0 0;display:flex;justify-content:space-between;align-items:center}
+.gc-lb{display:none;position:fixed;inset:0;background:rgba(9,15,28,.9);z-index:9999;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.gc-lb.open{display:flex}
+.gc-lb img{max-width:96vw;max-height:92vh;border-radius:10px;box-shadow:0 16px 48px rgba(0,0,0,.5);background:#fff}
+@media (max-width:760px){.gc-media-grid{grid-template-columns:1fr}}
+</style>
+<div id="gc-lb" class="gc-lb" onclick="this.classList.remove('open')"><img id="gc-lb-img" src="" alt="超清原图预览"></div>
+<script id="gc-lb-js">
+function gcZoom(src){var lb=document.getElementById('gc-lb'),im=document.getElementById('gc-lb-img');if(lb&&im){im.src=src;lb.classList.add('open');}}
+</script>
+
+</body>
+</html>

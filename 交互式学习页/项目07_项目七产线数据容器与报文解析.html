@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目七 产线数据容器与报文解析 · 交互式学习资料 2.0</title>
+<style>
+:root{--p:#1B4F72;--p2:#2874A6;--a:#E67E22;--ink:#212121;--muted:#5D6D7E;--bg:#F4F7FA;--bd:#CBD5E1;--ok:#2E7D46}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:980px;margin:0 auto;padding:16px 18px 48px;line-height:1.6}
+.breadcrumb{font-size:.86em;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--p2);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.proj-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:12px 0 18px;padding:10px 12px;background:#fff;border:1px solid var(--bd);border-radius:10px}
+.nav-btn{display:inline-block;padding:6px 12px;border-radius:6px;background:#EBF1F7;color:var(--p);text-decoration:none;font-size:.88em;font-weight:600}
+.nav-btn:hover{background:var(--p);color:#fff}
+.nav-btn.nav-home{background:var(--p);color:#fff}
+.nav-btn.disabled{background:#F1F5F9;color:#94A3B8;pointer-events:none}
+header.hero{background:linear-gradient(135deg,#1B4F72,#2874A6);color:#fff;padding:20px 22px;border-radius:12px;margin-bottom:18px}
+header.hero h1{margin:0 0 8px;font-size:1.45em;line-height:1.35}
+header.hero .meta{margin:0;font-size:.88em;color:#D6EAF8}
+section.panel,.widget-box{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+h2{color:var(--p);font-size:1.12em;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid #EBF1F7}
+code{font-family:"Menlo","Consolas",monospace;font-size:.9em;background:#F4F6F8;color:#B03A2E;padding:1px 5px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{perspective:900px;position:relative;height:215px;cursor:pointer}
+.face{position:absolute;inset:0;backface-visibility:hidden;transition:transform .42s;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between}
+.front{transform:rotateY(0)}
+.back{transform:rotateY(180deg);background:#FFF8EE;border-color:#F5CBA7}
+.card.flip .front{transform:rotateY(180deg)}
+.card.flip .back{transform:rotateY(0)}
+.tag{display:inline-block;align-self:flex-start;background:var(--p);color:#fff;border-radius:5px;padding:2px 8px;font-size:.78em;font-weight:600}
+.tag-warn{background:#C0392B}
+.card-title{font-weight:700;color:var(--p);margin:6px 0 4px;font-size:.98em}
+.card-body{margin:4px 0;font-size:.9em}
+.scene{color:var(--muted);font-size:.83em;margin:4px 0}
+.hint{color:var(--a);font-size:.78em;text-align:right;margin:4px 0 0}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin:8px 0}
+ol.steps label{cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.prog{color:var(--ok);font-weight:700;margin:10px 0 0;font-size:.95em}
+.quiz{border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#FAFBFD}
+.q-title{margin:0 0 8px}
+.ans{background:#EEF4FB;border-left:4px solid var(--p);padding:8px 12px;border-radius:4px;margin:8px 0}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:.88em}
+button:hover{background:var(--p2)}
+.selfgrade{margin-top:8px;font-size:.9em}
+.selfgrade label{margin-right:10px;padding:3px 8px;border-radius:5px;display:inline-block;cursor:pointer}
+.wp-wrap{overflow-x:auto}
+table.wp{width:100%;border-collapse:collapse;min-width:540px}
+table.wp td,table.wp th{border:1px solid var(--bd);padding:8px;vertical-align:top;font-size:.9em}
+.wp-name{white-space:nowrap;font-weight:700;background:#EBF1F7;color:var(--p)}
+.wp-q{color:var(--muted);width:32%}
+textarea{width:100%;min-height:48px;font-family:inherit;border:1px solid #CBD5E1;border-radius:6px;padding:6px;resize:vertical}
+.note{background:#FFF9EC;border:1px solid #E3D5A8;padding:10px 14px;border-radius:8px;font-size:.88em;color:#5D4E26}
+.w-desc{font-size:.92em;color:var(--muted);margin:0 0 10px}
+.w-controls input[type="range"]{width:100%;margin:8px 0}
+.w-btns{display:flex;flex-wrap:wrap;gap:6px}
+.w-btns button{background:#EBF1F7;color:var(--p);font-weight:600;padding:5px 10px}
+.w-btns button:hover{background:var(--p);color:#fff}
+.w-code{background:#F4F6F8;border-left:4px solid var(--p);padding:10px 12px;border-radius:6px;font-family:"Menlo","Consolas",monospace;font-size:.85em;overflow-x:auto;margin:8px 0 0}
+@media (max-width: 640px){
+  body{padding:10px 10px 36px}
+  header.hero h1{font-size:1.2em}
+  .proj-nav{flex-direction:column;align-items:stretch}
+  .nav-btn{text-align:center}
+  .grid{grid-template-columns:1fr}
+  .card{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="breadcrumb">
+  <a href="../../智慧职教课程门户_原型.html">智慧职教课程总门户</a> &gt;
+  <a href="index.html">上册交互式学习资料目录</a> &gt;
+  <span>项目七 产线数据容器与报文解析</span>
+</div>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目06_项目六健壮的数据采集程序.html">← 上一项目：项目六 健壮的数据采集程序</a>
+  <a class="nav-btn nav-home" href="index.html">返回上册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目08_项目八让数据活过下一次关机.html">下一项目：项目八 让数据活过下一次关机 →</a>
+</nav>
+<header class="hero">
+  <h1>项目七 产线数据容器与报文解析</h1>
+  <p class="meta">套书：上册《Python 编程基础（工业数据采集与应用）》｜周次：W07｜工程化仓库：<code>w07_packet_parser</code>｜载体：重庆雅迪科技有限公司（教学改编场景）</p>
+</header>
+<!-- GC-MEDIA-START -->
+<div class="gc-media-grid">
+  <div class="gc-card">
+    <h3><span>本项目精讲微课（1080P 神经语音+字幕）</span><span class="gc-badge">离线即播</span></h3>
+    <video class="gc-video" controls preload="metadata" src="../04-微课视频/W07_知识卡片_报文解析.mp4">您的浏览器不支持 HTML5 视频播放。</video>
+    <p class="gc-fig-cap"><span>微课文件：<code>W07_知识卡片_报文解析.mp4</code></span><span>1080P · 广播级配音</span></p>
+  </div>
+  <div class="gc-card">
+    <h3><span>项目 07 核心原理与架构图（300 DPI 超清）</span><span class="gc-badge">点击全屏放大</span></h3>
+    <div class="gc-fig-wrap" onclick="gcZoom('../02-生成源与素材/figures/fig_u_07_1_containers.png')">
+      <img src="../02-生成源与素材/figures/fig_u_07_1_containers.png" alt="项目 07 核心原理与架构图（300 DPI 超清）" loading="lazy">
+    </div>
+    <p class="gc-fig-cap"><span>高清原图：<code>fig_u_07_1_containers.png</code></span><span>3450px · 300 DPI</span></p>
+  </div>
+</div>
+<!-- GC-MEDIA-END -->
+
+
+<section class="widget-box">
+  <h2>⚡ 工业交互实验室：产线键值对报文实时拆解器</h2>
+  <p class="w-desc">输入或选择典型串口/TCP 文本报文，实时演示 <code>split(";")</code> → <code>split("=", 1)</code> → <code>dict</code> 字典入库与坏字段容错：</p>
+  <div class="w-controls">
+    <input id="u07-in" type="text" value="DEV=YD-WLD-01;TEMP=82.5;PRESS=0.62;STAT=OK" style="width:100%;padding:8px;font-family:monospace;border:1px solid #CBD5E1;border-radius:6px" oninput="u07Parse()">
+    <div class="w-btns" style="margin-top:8px">
+      <button type="button" onclick="u07Load('DEV=YD-WLD-01;TEMP=82.5;PRESS=0.62;STAT=OK')">标准正常报文</button>
+      <button type="button" onclick="u07Load('DEV=YD-CNC-04;TEMP=96.2;ERR=OVER_HEAT;STAT=STOP')">超温故障报文</button>
+      <button type="button" onclick="u07Load('DEV=YD-ASM-02;BROKEN_TOKEN;TEMP=74.0;=NOKEY')">含脏数据报文</button>
+    </div>
+  </div>
+  <svg id="u07-svg" viewBox="0 0 640 86" width="100%" style="max-width:640px;display:block;margin:10px auto"></svg>
+  <pre id="u07-json" class="w-code"></pre>
+</section>
+<script>
+function u07Load(s){document.getElementById('u07-in').value=s;u07Parse();}
+function u07Parse(){
+  var raw=document.getElementById('u07-in').value||'';
+  var parts=raw.split(';').filter(function(x){return x.trim().length>0;});
+  var obj={},bad=[],svg=[];
+  var n=Math.max(1,parts.length),bw=Math.floor((620-(n-1)*8)/n);
+  parts.forEach(function(p,i){
+    var x=10+i*(bw+8),idx=p.indexOf('=');
+    var ok=(idx>0 && idx<p.length-1);
+    if(ok){
+      var k=p.slice(0,idx).trim(),v=p.slice(idx+1).trim();
+      var num=Number(v); obj[k]=(!isNaN(num)&&v!=='')?num:v;
+      svg.push('<rect x="'+x+'" y="10" width="'+bw+'" height="64" rx="8" fill="#EBF5FB" stroke="#1B4F72"/>');
+      svg.push('<text x="'+(x+bw/2)+'" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#1B4F72">'+k+'</text>');
+      svg.push('<text x="'+(x+bw/2)+'" y="56" text-anchor="middle" font-size="12" fill="#212121">'+v+'</text>');
+    }else{
+      bad.push(p);
+      svg.push('<rect x="'+x+'" y="10" width="'+bw+'" height="64" rx="8" fill="#FDEDEC" stroke="#C0392B" stroke-dasharray="4,2"/>');
+      svg.push('<text x="'+(x+bw/2)+'" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#C0392B">跳过脏片段</text>');
+      svg.push('<text x="'+(x+bw/2)+'" y="54" text-anchor="middle" font-size="10" fill="#922B21">'+p.slice(0,12)+'</text>');
+    }
+  });
+  document.getElementById('u07-svg').innerHTML=svg.join('');
+  document.getElementById('u07-json').textContent='解析结果 dict = '+JSON.stringify(obj,null,2)+(bad.length?'
+# 已容错跳过异常字段：'+JSON.stringify(bad):'
+# 校验通过：0 异常字段');
+}
+u07Parse();
+</script>
+
+<section class="panel">
+  <h2>① 知识卡翻面自检（共 6 张 · 点击翻转）</h2>
+  <div class="grid">
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B01</div>
+    <p class="card-title">列表与字典选型</p>
+    <p class="card-body">列表=点名册(有序可重复)；字典=查号台(按键秒查O(1))</p>
+    <p class="scene">场景：设备清单用列表；'编号→温度'台账用字典</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">选型口诀：按顺序用列表按名字找用字典——选错全程序别扭</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B02</div>
+    <p class="card-title">集合与元组</p>
+    <p class="card-body">集合=去重筐(无序)；元组=封条箱子(装好不许改)</p>
+    <p class="scene">场景：设备类型去重；坐标/配置等只读数据</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：元组作字典键可以列表不行——可变对象不可哈希</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B03</div>
+    <p class="card-title">正则八积木</p>
+    <p class="card-body">正则=给文本画的'通缉画像'：\d数字\w字符+至少1 []任选</p>
+    <p class="scene">场景：从日志里抠设备编号/温度——字符串里的寻人启事</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：想一次写出完美正则——先匹配简单版再逐步收紧</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B04</div>
+    <p class="card-title">re三方法</p>
+    <p class="card-body">match=从头核身份/findall=全城搜人/search=全城找第一个</p>
+    <p class="scene">场景：匹配与提取分开选：提取用findall最常用</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：match匹配不到返回None不是报错——先判None再用</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B05</div>
+    <p class="card-title">r前缀防转义</p>
+    <p class="card-body">r前缀='原样念'：\d不被Python抢先翻译一层</p>
+    <p class="scene">场景：写正则不加r会遭双倍转义噩梦——r是正则标配</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：Windows路径同理用r'C:\data'——少一半反斜杠烦恼</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B06</div>
+    <p class="card-title">统一schema</p>
+    <p class="card-body">统一schema=进港集装箱规格统一——码头只认一种箱型</p>
+    <p class="scene">场景：Modbus/CSV/MQTT三源数据→统一成标准字典再进下游</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：边接边改格式=下游每接一源改一版——适配做在入口</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div></div>
+</section>
+<section class="panel">
+  <h2>② 任务实施核对清单（勾选自动保存进度）</h2>
+  <ol class="steps" id="steps"><li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 1（切分设备头与键值对体）</strong>：按 <code>:</code> 分离设备编号与指标串，再用正则 <code>re.findall(r"([A-Z]+)=([0-9.A-Z]+)", body)</code> 兼容逗号与分号混合分隔符。</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 2（类型转换与容错）</strong>：将 <code>TEMP</code> 与 <code>PRESS</code> 字段转为 <code>float</code>，遇到残缺报文记录跳过计数。</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 3（容器聚合统计）</strong>：使用列表推导式筛选温度 <code>&gt;= 80.0 ℃</code> 的预警设备，计算均温与最高温，并用 <code>set</code> 去重统计涉及工位类型。</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 4（运行核验）</strong>：运行 <code>python packet_parser.py</code>，核对解析字典与聚合统计结果。</span></label></li></ol>
+  <p class="prog" id="prog">实施进度：0 / 4</p>
+</section>
+<section class="panel">
+  <h2>③ 项目自测（先独立作答，再展开要点并自评）</h2>
+  
+<div class="quiz">
+  <p class="q-title"><strong>Q1.</strong> 存储"10 台设备各自的实时温度"，用列表还是字典？键是什么？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">字典 <code>{设备号: 温度}</code>，键用设备号（如“WELD-03”）；按设备名查找是 O(1)，列表按下标查则要先知道位置。</p>
+  <div class="selfgrade" data-q="g0">自评：
+    <label><input type="radio" name="g0" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g0" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g0" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q2.</strong> <code>d.get("temp", 0.0)</code> 与 <code>d["temp"]</code> 的区别是什么？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">键不存在时 <code>get</code> 返回默认值 0.0 不报错；<code>d["temp"]</code> 抛 KeyError。读可选字段用 <code>get</code> 更健壮。</p>
+  <div class="selfgrade" data-q="g1">自评：
+    <label><input type="radio" name="g1" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g1" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g1" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q3.</strong> 报文 <code>"TEMP=78.5,UNIT=C"</code> 如何取出 78.5？写出代码。</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">parts = s.split(",")</p>
+  <div class="selfgrade" data-q="g2">自评：
+    <label><input type="radio" name="g2" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g2" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g2" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+</section>
+<section class="panel">
+  <h2>④ 拓展提升（A 层进阶选做）</h2>
+  <p>把解析逻辑封装成 <code>parse(text) -&gt; dict</code>，并设计 3 条"坏报文"（缺字段、类型错、空串）验证它的健壮性——这就是最小可用的单元测试思想。</p>
+</section>
+<section class="panel">
+  <h2>⑤ 六步法工作页（填写内容自动保存至本机）</h2>
+  <div class="wp-wrap"><table class="wp"><tbody><tr><td class="wp-name">① 信息单</td><td class="wp-q">本项目要解决什么工业现场问题？用到哪些核心知识？</td><td><textarea data-wp="p07-0" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p07-0',this)"></textarea></td></tr><tr><td class="wp-name">② 计划单</td><td class="wp-q">打算分几步实现？输入数据与验收指标是什么？</td><td><textarea data-wp="p07-1" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p07-1',this)"></textarea></td></tr><tr><td class="wp-name">③ 决策单</td><td class="wp-q">方案边界条件是否覆盖？风险如何兜底？</td><td><textarea data-wp="p07-2" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p07-2',this)"></textarea></td></tr><tr><td class="wp-name">④ 实施单</td><td class="wp-q">关键实现结果与实测证据（运行输出 / pytest 结果）？</td><td><textarea data-wp="p07-3" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p07-3',this)"></textarea></td></tr><tr><td class="wp-name">⑤ 检查单</td><td class="wp-q">对照避坑锦囊逐项自检结果？</td><td><textarea data-wp="p07-4" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p07-4',this)"></textarea></td></tr><tr><td class="wp-name">⑥ 评价单</td><td class="wp-q">自评档位（D/C/B/A）与理由；互评/教师建议。</td><td><textarea data-wp="p07-5" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p07-5',this)"></textarea></td></tr></tbody></table></div>
+</section>
+<p class="note">使用说明：本页为 v3 交互式学习资料 2.0，所有进度、自评与工作页记录均按 <code>上/下册独立命名空间</code> 保存在本机浏览器，零外部 CDN 依赖，可离线使用。对应工程化项目仓库：<code>w07_packet_parser</code>。</p>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目06_项目六健壮的数据采集程序.html">← 上一项目：项目六 健壮的数据采集程序</a>
+  <a class="nav-btn nav-home" href="index.html">返回上册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目08_项目八让数据活过下一次关机.html">下一项目：项目八 让数据活过下一次关机 →</a>
+</nav>
+<script>
+const __V__ = "shang";
+const __P__ = "p07";
+function prog(){
+  var b=document.querySelectorAll('#steps input[type="checkbox"]');
+  var n=0;
+  b.forEach(function(x){if(x.checked)n++;});
+  document.getElementById('prog').textContent='实施进度：'+n+' / '+b.length+(b.length>0&&n===b.length?'（已完成 ✓）':'');
+  localStorage.setItem(__V__+'-'+__P__+'-steps',JSON.stringify(Array.from(b).map(function(x){return x.checked;})));
+}
+function grade(el,g){
+  el.closest('.selfgrade').querySelectorAll('label').forEach(function(l){l.style.background='';});
+  el.parentElement.style.background='#D5E8D4';
+  localStorage.setItem(__V__+'-'+__P__+'-'+el.name,g);
+}
+function saveWP(k,ta){
+  localStorage.setItem(__V__+'-wp-'+k,ta.value);
+}
+(function restoreAll(){
+  var s=localStorage.getItem(__V__+'-'+__P__+'-steps');
+  if(s){
+    try{
+      var a=JSON.parse(s);
+      var b=document.querySelectorAll('#steps input[type="checkbox"]');
+      a.forEach(function(v,i){if(b[i])b[i].checked=!!v;});
+    }catch(e){}
+  }
+  prog();
+  document.querySelectorAll('.selfgrade input[type="radio"]').forEach(function(el){
+    var saved=localStorage.getItem(__V__+'-'+__P__+'-'+el.name);
+    if(saved && saved===el.value){
+      el.checked=true;
+      el.parentElement.style.background='#D5E8D4';
+    }
+  });
+  document.querySelectorAll('textarea[data-wp]').forEach(function(ta){
+    var k=ta.getAttribute('data-wp');
+    var v=localStorage.getItem(__V__+'-wp-'+k);
+    if(v!==null)ta.value=v;
+  });
+})();
+</script>
+
+<style id="gold-course-media-css">
+.gc-media-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin:0 0 18px}
+.gc-card{background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.gc-card h3{margin:0 0 10px;font-size:1.0em;color:#1B4F72;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #EBF1F7;padding-bottom:6px}
+.gc-badge{font-size:.76em;background:#E0F2FE;color:#0369A1;padding:2px 8px;border-radius:999px;font-weight:700}
+.gc-video{width:100%;border-radius:8px;background:#0B1324;aspect-ratio:16/9;display:block;border:1px solid #1E293B}
+.gc-fig-wrap{position:relative;cursor:zoom-in;border-radius:8px;overflow:hidden;border:1px solid #DCE4EE;background:#F8FAFC}
+.gc-fig-wrap img{width:100%;height:auto;display:block;transition:transform .25s}
+.gc-fig-wrap:hover img{transform:scale(1.015)}
+.gc-fig-cap{font-size:.82em;color:#475569;margin:6px 0 0;display:flex;justify-content:space-between;align-items:center}
+.gc-lb{display:none;position:fixed;inset:0;background:rgba(9,15,28,.9);z-index:9999;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.gc-lb.open{display:flex}
+.gc-lb img{max-width:96vw;max-height:92vh;border-radius:10px;box-shadow:0 16px 48px rgba(0,0,0,.5);background:#fff}
+@media (max-width:760px){.gc-media-grid{grid-template-columns:1fr}}
+</style>
+<div id="gc-lb" class="gc-lb" onclick="this.classList.remove('open')"><img id="gc-lb-img" src="" alt="超清原图预览"></div>
+<script id="gc-lb-js">
+function gcZoom(src){var lb=document.getElementById('gc-lb'),im=document.getElementById('gc-lb-img');if(lb&&im){im.src=src;lb.classList.add('open');}}
+</script>
+
+</body>
+</html>
