@@ -1,0 +1,14 @@
+# 故障文本分析与词云报告（w09_text_report）—— 依赖清单
+# 用法：pip install -r requirements.txt
+# 说明：核心分词与词频统计具备零依赖兜底；安装以下依赖可启用完整中文分词、词云与词频柱状图。
+
+# ── 配置与测试（dev，对应 pyproject.toml）────────────────────
+PyYAML>=6.0
+pytest>=8.0
+pycodestyle>=2.12
+
+# ── NLP 与可视化增强（nlp，对应 pyproject.toml）──────────────
+jieba>=0.42
+wordcloud>=1.9
+matplotlib>=3.5
+Pillow>=9.0

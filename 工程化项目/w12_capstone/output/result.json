@@ -1,0 +1,99 @@
+{
+  "collect": {
+    "channel": "seed",
+    "rows": 50,
+    "dropped": 0,
+    "detail": "内置种子 seed=7"
+  },
+  "records": 59,
+  "valid": 55,
+  "quarantine": 4,
+  "dimensions": {
+    "完整性": 1,
+    "有效性": 1,
+    "范围": 2
+  },
+  "levels": {
+    "normal": 21,
+    "warn": 10,
+    "danger": 24
+  },
+  "keywords": [
+    [
+      "注塑",
+      2
+    ],
+    [
+      "塑机",
+      2
+    ],
+    [
+      "机液",
+      2
+    ],
+    [
+      "液压",
+      2
+    ],
+    [
+      "压油",
+      1
+    ]
+  ],
+  "style_rate": 100.0,
+  "style_violations": 0,
+  "style_engine": "pycodestyle 2.14.0（业界标准）",
+  "tiers": {
+    "tiers": [
+      {
+        "tier": "及格(D)",
+        "gate": 80.0,
+        "need": "功能基本完整 + 主流程可演示（≥50 条数据）",
+        "functional": true,
+        "style_ok": true,
+        "pass": true
+      },
+      {
+        "tier": "良好(C)",
+        "gate": 85.0,
+        "need": "功能完整 + 讲清设计思路（Collector/Reporter 两类）",
+        "functional": true,
+        "style_ok": true,
+        "pass": true
+      },
+      {
+        "tier": "优秀(B)",
+        "gate": 90.0,
+        "need": "技术细节深入 + 合理创新点（复用 W02/06/08/10）",
+        "functional": true,
+        "style_ok": true,
+        "pass": true
+      },
+      {
+        "tier": "优(A)",
+        "gate": 95.0,
+        "need": "架构图清晰 + 明显工业应用价值",
+        "functional": true,
+        "style_ok": true,
+        "pass": true
+      }
+    ],
+    "min_rows": 50,
+    "n_raw": 50,
+    "claimed": "优(A)"
+  },
+  "checklist": [
+    "[✓] 文本报告 report.txt ｜ report.txt ｜ reportlab 之外的兜底产物，始终生成（2086 字节）",
+    "[✓] 词云 keyword_cloud.png ｜ keyword_cloud.png ｜ wordcloud + Pillow 真实渲染（2624 字节）",
+    "[✓] PDF 图文交付 deliverable.pdf ｜ deliverable.pdf ｜ reportlab + STSong-Light 真实排版（15728 字节）",
+    "[✓] 清洗数据 clean_data.csv ｜ clean_data.csv ｜ 复用 W08 口径（1386 字节）",
+    "[✓] 运行日志 run.log ｜ run.log ｜ 复用 W06 logging（300 字节）"
+  ],
+  "artifacts": {
+    "report.txt": true,
+    "keyword_cloud.png": true,
+    "deliverable.pdf": true,
+    "clean_data.csv": true,
+    "run.log": true
+  }
+}

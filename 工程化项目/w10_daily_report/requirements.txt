@@ -1,0 +1,13 @@
+# 生产质量自动日报与 PDF 签发（w10_daily_report）—— 依赖清单
+# 用法：pip install -r requirements.txt
+# 说明：核心日报汇总零依赖可运行；安装以下依赖可生成缺陷标注图（PNG）与正式 PDF 日报。
+
+# ── 配置与测试（dev，对应 pyproject.toml）────────────────────
+PyYAML>=6.0
+pytest>=8.0
+pycodestyle>=2.12
+
+# ── 图像标注与 PDF 排版（viz，对应 pyproject.toml）───────────
+reportlab>=4.0
+Pillow>=9.0
+matplotlib>=3.5

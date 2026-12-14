@@ -1,0 +1,12 @@
+# yd_datacore 配置（阈值外置：换工艺只改这里，不动代码——教材项目二口径）
+interval_sec: 60
+thresholds:
+  warn: 80
+  stop: 95
+devices:
+  - {id: HAN-DIAN-01, workshop: 焊装, base_temp: 76.0}
+  - {id: HAN-DIAN-02, workshop: 焊装, base_temp: 78.5}
+  - {id: TU-ZHUANG-01, workshop: 涂装, base_temp: 71.0}
+  - {id: ZONG-ZHUANG-01, workshop: 总装, base_temp: 74.2}
+  - {id: DIANCHI-01, workshop: 电池包, base_temp: 69.8}
+  - {id: ZHENG-CHE-01, workshop: 整车检测, base_temp: 72.6}

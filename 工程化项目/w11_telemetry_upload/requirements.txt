@@ -1,0 +1,12 @@
+# 工业遥测采集与上云（w11_telemetry_upload）—— 依赖清单
+# 用法：pip install -r requirements.txt
+# 说明：核心协议帧封装与本地仿真链路零依赖可运行；安装以下依赖可对接真实 Modbus/MQTT 网关。
+
+# ── 配置与测试（dev，对应 pyproject.toml）────────────────────
+PyYAML>=6.0
+pytest>=8.0
+pycodestyle>=2.12
+
+# ── 工业通信协议（iot，对应 pyproject.toml）──────────────────
+pymodbus>=3.6
+paho-mqtt>=2.0

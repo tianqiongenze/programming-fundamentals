@@ -1,0 +1,26 @@
+[
+  {
+    "line": 52,
+    "raw": "err,0.46",
+    "dimension": "有效性",
+    "reason": "字段数/类型不合法"
+  },
+  {
+    "line": 57,
+    "raw": ",,",
+    "dimension": "完整性",
+    "reason": "字段缺失或空值"
+  },
+  {
+    "line": 58,
+    "raw": "锅炉,305.0,0.40",
+    "dimension": "范围",
+    "reason": "温度越界"
+  },
+  {
+    "line": 59,
+    "raw": "润滑泵,-3.0,0.20",
+    "dimension": "范围",
+    "reason": "负值"
+  }
+]

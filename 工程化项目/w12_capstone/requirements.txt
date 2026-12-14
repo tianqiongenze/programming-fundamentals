@@ -1,0 +1,15 @@
+# 综合数据处理与项目交付（w12_capstone）—— 依赖清单
+# 用法：pip install -r requirements.txt
+# 说明：核心采集→清洗→分级→词频→文本报告链路零依赖可运行；安装以下依赖启用词云与 PDF 图文交付。
+
+# ── 配置与测试（dev，对应 pyproject.toml）────────────────────
+PyYAML>=6.0
+pytest>=8.0
+pycodestyle>=2.12
+
+# ── 图文交付增强（full，对应 pyproject.toml）─────────────────
+jieba>=0.42
+wordcloud>=1.9
+Pillow>=9.0
+reportlab>=4.0
+matplotlib>=3.5

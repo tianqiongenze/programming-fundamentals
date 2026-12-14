@@ -1,0 +1,121 @@
+{
+  "devices": 3,
+  "rounds": 5,
+  "rounds_need": 5,
+  "rows_total": 15,
+  "sent": 15,
+  "pending": 0,
+  "batches": 5,
+  "rows": [
+    {
+      "code": "MODBUS-01",
+      "temp": 56.2,
+      "press": 0.4
+    },
+    {
+      "code": "MODBUS-02",
+      "temp": 61.0,
+      "press": 0.5
+    },
+    {
+      "code": "MODBUS-03",
+      "temp": 58.3,
+      "press": 0.4
+    }
+  ],
+  "payload_sample": {
+    "id": "MODBUS-01",
+    "ts": 1796804271,
+    "metrics": {
+      "temp": 56.2,
+      "press": 0.4
+    }
+  },
+  "payload_count": 15,
+  "rows_ok": true,
+  "sent_all": true,
+  "json_ok": true,
+  "modbus": {
+    "real": true,
+    "attempts": 5,
+    "detail": "实跑成功（6 寄存器）",
+    "channel": "pymodbus 本地从站（真实协议栈）:53268"
+  },
+  "mqtt": {
+    "real": false,
+    "detail": "本地兜底队列（无 broker，模拟暂存——不算实跑）"
+  },
+  "reconnect": {
+    "attempts": 0
+  },
+  "loopback": {
+    "ok": false,
+    "receipts": 0,
+    "detail": "broker 不可达: [Errno 61] Connection refused",
+    "first": ""
+  },
+  "transport": "本地兜底队列（无 broker，模拟暂存——不算实跑）",
+  "log": {
+    "path": "output/run.log",
+    "lines": 10,
+    "levels": {
+      "WARNING": 2,
+      "INFO": 7,
+      "ERROR": 1
+    }
+  },
+  "style_rate": 100.0,
+  "style_violations": 0,
+  "style_engine": "pycodestyle 2.14.0（业界标准）",
+  "tiers": {
+    "tiers": [
+      {
+        "tier": "及格(D)",
+        "gate": 80.0,
+        "need": "Modbus 读取成功 + MQTT 发布成功（真实 TCP 协议栈）",
+        "functional": false,
+        "style_ok": true,
+        "pass": false
+      },
+      {
+        "tier": "良好(C)",
+        "gate": 85.0,
+        "need": "5 轮采集完整；JSON 结构规范（id/ts/metrics）",
+        "functional": true,
+        "style_ok": true,
+        "pass": true
+      },
+      {
+        "tier": "优秀(B)",
+        "gate": 90.0,
+        "need": "断线重连实测（尝试≥2 次且重连成功）；异常日志清晰",
+        "functional": false,
+        "style_ok": true,
+        "pass": false
+      },
+      {
+        "tier": "优(A)",
+        "gate": 90.0,
+        "need": "达 B 且订阅回环收到回执（载荷逐字节一致并打印）",
+        "functional": false,
+        "style_ok": true,
+        "pass": false
+      }
+    ],
+    "claimed": "良好(C)",
+    "measured": {
+      "rate": 100.0,
+      "rows_ok": true,
+      "sent_all": true,
+      "modbus_real": true,
+      "mqtt_real": false,
+      "rounds_done": 5,
+      "rounds_need": 5,
+      "json_ok": true,
+      "reconnect_attempts": 0,
+      "log_error_count": 1,
+      "loopback_ok": false,
+      "loopback_receipts": 0
+    }
+  }
+}
